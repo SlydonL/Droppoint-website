@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droppoint Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--ink:#f4f4f2;--mute:#a3a7ad;--line:#24272c;--card:#15171a;--card2:#1b1e22;--acc:#ff7a59;--ok:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,7vw,88px);font-weight:700}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:700}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.w{width:min(1160px,100% - 48px);margin:0 auto}
+.mute{color:var(--mute)}
+.eyebrow{color:var(--acc);font:600 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.banner{background:#2a1a14;border-bottom:1px solid #4a2a1e;color:#ffd2c4;font-size:14px;padding:10px 0;text-align:center}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+nav b{font:700 19px "Inter Tight",Inter,system-ui,sans-serif}
+nav b span{color:var(--acc)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#111;font-weight:600;padding:13px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+section{padding-block:clamp(72px,9vw,120px);border-top:1px solid var(--line)}
+.hero{padding-block:clamp(80px,11vw,150px) clamp(60px,8vw,100px);border-top:0}
+.hero p.lead{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:56ch;margin-top:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:64px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;text-decoration:none;transition:border-color .2s}
+.door:hover{border-color:var(--acc)}
+.door p{color:var(--mute);margin-top:10px;font-size:15px}
+.door .go{color:var(--acc);font-weight:600;font-size:15px;margin-top:18px;display:block}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;margin-top:48px}
+@media (max-width:860px){.demo{grid-template-columns:1fr}nav ul{display:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card2);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.q{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:10px;font:500 15px/1.4 Inter;cursor:pointer}
+.q:hover,.q[aria-pressed=true]{border-color:var(--acc)}
+.chat{min-height:420px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:92%;padding:14px 16px;border-radius:16px;font-size:15px;line-height:1.55}
+.msg.you{align-self:flex-end;background:#2b2f35}
+.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+.msg.ai small{display:block;color:var(--mute);margin-top:10px;font-size:12px}
+.chart{margin-top:12px}
+.chart svg{width:100%;height:auto;display:block}
+.typing{color:var(--mute);font-size:14px}
+.sample{font-size:12px;color:var(--mute);margin-top:12px}
+/* grid */
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:48px}
+.use{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.use .n{color:var(--acc);font:600 13px Inter;letter-spacing:.1em}
+.use h3{margin-top:10px}
+.use p{color:var(--mute);font-size:15px;margin-top:8px}
+.use em{display:block;font-style:normal;color:var(--ink);font-size:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+/* counters */
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:48px}
+.ctr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ctr b{font:700 clamp(34px,4vw,48px) "Inter Tight",Inter,system-ui,sans-serif;display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctr span{color:var(--mute);font-size:15px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px;counter-reset:s}
+@media (max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#111;font-weight:700;font-size:14px;margin-bottom:14px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:48px}
+.two .panel p{color:var(--mute);margin-top:10px;font-size:15px}
+.two ul{margin:14px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+form{display:grid;gap:12px;margin-top:28px;max-width:560px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px;font:15px Inter}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="banner">Droppoint Intelligence is in development. Figures on this page are sample data for illustration.</div>
+<nav aria-label="Main"><div class="w">
+<a href="index.html" style="text-decoration:none"><b>Droppoint<span>.</span> Intelligence</b></a>
+<ul><li><a href="index.html">Droppoint</a></li><li><a href="#demo">Ask it</a></li><li><a href="#uses">What it does</a></li><li><a href="#impact">Impact</a></li><li><a href="#how">How it works</a></li><li><a href="#trust">Privacy</a></li></ul>
+<a class="btn" href="#contact">Book a demo</a>
+</div></nav>
+
+<header class="hero"><div class="w">
+<p class="eyebrow">Droppoint Intelligence</p>
+<h1>Ask your deliveries anything.</h1>
+<p class="lead">Every Droppoint logs every drop: when it arrived, who brought it, whether it landed first time and whether it stayed cold. Droppoint Intelligence turns that into plain-English answers for the people who run deliveries and the streets they use.</p>
+<div class="cta"><a class="btn" href="#demo">Try a question</a><a class="btn ghost" href="index.html">See the Droppoint unit</a></div>
+<div class="doors">
+<a class="door" href="index.html"><h3>For homes</h3><p>A secure, chilled Droppoint at your door. Everything arrives first time, even when you're out.</p><span class="go">Explore Droppoint →</span></a>
+<a class="door" href="#demo" data-door="partners"><h3>For delivery partners</h3><p>See where drops fail, plan denser rounds and report the emissions you've cut.</p><span class="go">Partner questions →</span></a>
+<a class="door" href="#demo" data-door="councils"><h3>For councils</h3><p>Understand delivery van traffic, kerbside demand and Clean Air Zone impact, street by street.</p><span class="go">Council questions →</span></a>
+</div>
+</div></header>
+
+<section id="demo"><div class="w">
+<p class="eyebrow">Ask it</p>
+<h2>Questions in. Answers out.</h2>
+<p class="mute" style="max-width:60ch;margin-top:16px">Pick a question. Droppoint Intelligence reads the delivery logs, checks the transport data and replies in plain English, with the chart to back it up.</p>
+<div class="demo">
+<div class="panel">
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-who="partners" aria-selected="true">Partners</button>
+<button class="tab" role="tab" data-who="councils" aria-selected="false">Councils</button>
+<button class="tab" role="tab" data-who="ops" aria-selected="false">Droppoint team</button>
+</div>
+<div id="qs"></div>
+<p class="sample">Sample data for a fictional city, for illustration only.</p>
+</div>
+<div class="panel chat" id="chat" aria-live="polite">
+<div class="msg ai">Hi, I'm Droppoint Intelligence. Ask about deliveries, routes, emissions or the fleet. I can read data; I can never open a unit.</div>
+</div>
+</div>
+</div></section>
+
+<section id="uses"><div class="w">
+<p class="eyebrow">What it does</p>
+<h2>One network. Eight ways to use it.</h2>
+<div class="uses">
+<div class="use"><span class="n">01</span><h3>Partner insight</h3><p>Where and why drops fail, by postcode, time and carrier.</p><em>"Which areas had the most failed drops last month?"</em></div>
+<div class="use"><span class="n">02</span><h3>Council freight insight</h3><p>Delivery van activity, kerbside demand and emissions avoided, by area.</p><em>"How many van trips did we save in the Clean Air Zone?"</em></div>
+<div class="use"><span class="n">03</span><h3>Impact reports</h3><p>Scope 3 and sustainability reports, written from measured logs.</p><em>"Produce our Q3 impact report."</em></div>
+<div class="use"><span class="n">04</span><h3>Round planning</h3><p>Unattended delivery windows plus traffic models make denser rounds.</p><em>"Plan tomorrow's round around the school run."</em></div>
+<div class="use"><span class="n">05</span><h3>Fleet operations</h3><p>Predicts battery swaps, service visits and cooling faults.</p><em>"Which units need a battery swap this week?"</em></div>
+<div class="use"><span class="n">06</span><h3>Site planning</h3><p>Finds the streets where a Droppoint helps most.</p><em>"Where should the next 1,000 units go?"</em></div>
+<div class="use"><span class="n">07</span><h3>Air and Runner routing</h3><p>Drone corridors and robot paths from street and transport data.</p><em>"Which homes can we reach by drone?"</em></div>
+<div class="use"><span class="n">08</span><h3>Customer assistant</h3><p>Smarter answers on the dashboard and in the app.</p><em>"When will my shopping arrive?"</em></div>
+</div>
+</div></section>
+
+<section id="impact"><div class="w">
+<p class="eyebrow">Impact</p>
+<h2>Measured, not guessed.</h2>
+<p class="mute" style="max-width:60ch;margin-top:16px">Once our pilot is running, these counters will update from real unit logs. Today they show sample figures for a 200-home pilot year.</p>
+<div class="counters">
+<div class="ctr"><b data-to="48000">0</b><span>Deliveries received (sample)</span></div>
+<div class="ctr"><b data-to="3840">0</b><span>Redeliveries avoided (sample)</span></div>
+<div class="ctr"><b data-to="99.6" data-dp="1">0</b><span>% of grocery drops kept at 0–5 °C (sample)</span></div>
+<div class="ctr"><b data-to="695">0</b><span>kg CO₂ avoided from van trips alone (sample)</span></div>
+</div>
+</div></section>
+
+<section id="how"><div class="w">
+<p class="eyebrow">How it works</p>
+<h2>From the doorstep to the decision.</h2>
+<div class="flow">
+<div class="step"><h3>Every drop is logged</h3><p>The unit records arrival, carrier, first-time success, temperature and returns.</p></div>
+<div class="step"><h3>Anonymised and combined</h3><p>Personal details are removed; data is joined with traffic and transport datasets.</p></div>
+<div class="step"><h3>Agentic AI reads it</h3><p>AI agents find patterns, run predictions and check their working.</p></div>
+<div class="step"><h3>Plain-English answers</h3><p>Answers, charts and reports, shared by chat, dashboard or email.</p></div>
+</div>
+</div></section>
+
+<section id="trust"><div class="w">
+<p class="eyebrow">Privacy and safety</p>
+<h2>Built to be trusted.</h2>
+<div class="two">
+<div class="panel"><h3>Your data stays yours</h3><p>Partners and councils only see aggregated, anonymised data. Camera images never leave the unit, and household-level detail is never sold.</p><ul><li>UK GDPR and Data Protection Act 2018</li><li>Impact assessments before any new data is combined</li><li>Data-sharing agreements with every council</li></ul></div>
+<div class="panel"><h3>AI that can't open the door</h3><p>Droppoint Intelligence reads data. It has no control over locks: every unlock still needs a signed, single-use code checked by the unit's separate safety controller.</p><ul><li>Read-only access to delivery logs</li><li>Separate safety controller for every lock</li><li>Research-led AI governance</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="w">
+<p class="eyebrow">Book a demo</p>
+<h2>See your own deliveries.</h2>
+<p class="mute" style="max-width:56ch;margin-top:16px">For retailers, carriers and councils. We'll show Droppoint Intelligence on sample data for your area.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=ok>Thanks. We\'ll be in touch when demos open.</p>'">
+<input required placeholder="Name" aria-label="Name"><input required type="email" placeholder="Work email" aria-label="Work email">
+<select aria-label="Organisation type"><option>Retailer or grocer</option><option>Carrier or courier</option><option>Council or transport authority</option><option>Investor</option></select>
+<button class="btn" type="submit">Request a demo</button>
+</form>
+</div></section>
+
+<footer><div class="w"><span>Droppoint Intelligence · part of Droppoint</span><span>In development. Sample data throughout.</span></div></footer>
+
+<script>
+const Q={
+partners:[
+ {q:"Which areas had the most failed drops last month, and why?",a:"Across the sample city, failed first attempts were highest in the three areas below. The main causes were nobody home in the evening slot and no safe place for chilled food. Areas with a Droppoint had almost none.",chart:{t:"Failed first attempts, % of drops",d:[["Area A",11.2],["Area B",9.8],["Area C",8.6],["City average",7.9],["Droppoint homes",0.4]]}},
+ {q:"How much did first-time delivery save us last quarter?",a:"Your rounds to Droppoint homes needed no second attempts. Against your usual 8% failure rate, that's about 960 redeliveries avoided, roughly 174 kg CO₂ from van trips alone, before counting customers' trips to the depot.",chart:{t:"Redeliveries avoided per month",d:[["Jul",290],["Aug",318],["Sep",352]]}},
+ {q:"Produce our Q3 impact report.",a:"Done. Your Q3 report covers drops made, redeliveries avoided, van miles saved, groceries kept at 0–5 °C and cool packaging avoided, with the method and the data behind each number. It's ready for your Scope 3 reporting.",chart:{t:"Q3 grocery drops by packaging",d:[["Reusable tote",71],["Standard cool box",29]]}}
+],
+councils:[
+ {q:"How many van trips did Droppoint save in the Clean Air Zone this quarter?",a:"About 1,150 redelivery trips were avoided inside the zone, mostly between 4pm and 8pm. That's about 210 kg CO₂ from van trips alone, plus fewer residents driving to collect missed parcels.",chart:{t:"Trips avoided inside the zone, by hour",d:[["8–12",140],["12–16",260],["16–20",590],["20–22",160]]}},
+ {q:"Where is kerbside delivery demand highest?",a:"Delivery stops cluster on four streets near the high street, peaking at lunchtime. Two of them have no loading bay. A shared loading bay on Street 2 would cover about 40% of the stops.",chart:{t:"Delivery stops per day",d:[["Street 1",84],["Street 2",132],["Street 3",61],["Street 4",58]]}}
+],
+ops:[
+ {q:"Which units need a battery swap this week?",a:"Seven units are forecast to drop below 30% charge in the next five days, mostly in colder streets where heating runs more. I've grouped them into one round of about 11 miles.",chart:{t:"Units needing a swap, by day",d:[["Mon",2],["Tue",1],["Wed",3],["Thu",1],["Fri",0]]}},
+ {q:"Where should the next 1,000 units go?",a:"The best-fit streets combine high failed-delivery rates, houses with front gardens and strong online grocery use. The top three areas could take about 1,000 units between them.",chart:{t:"Estimated demand, units",d:[["Area D",420],["Area E",350],["Area F",240]]}}
+]};
+const qs=document.getElementById('qs'),chat=document.getElementById('chat');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function bars(c){const W=520,rh=34,pad=118,H=c.d.length*rh+30,max=Math.max(...c.d.map(x=>x[1]))||1;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}"><text x="0" y="14" fill="#a3a7ad" font-size="12">${esc(c.t)}</text>`;
+ c.d.forEach((x,i)=>{const y=26+i*rh,w=(W-pad-60)*x[1]/max;const hi=/Droppoint/.test(x[0]);
+  s+=`<text x="0" y="${y+17}" fill="#f4f4f2" font-size="13">${esc(x[0])}</text><rect x="${pad}" y="${y+4}" width="${Math.max(w,2)}" height="20" rx="5" fill="${hi?'#5fd39a':'#ff7a59'}"/><text x="${pad+w+8}" y="${y+18}" fill="#a3a7ad" font-size="12">${x[1]}</text>`});
+ return s+'</svg>'}
+function show(who){qs.innerHTML='';Q[who].forEach((it,i)=>{const b=document.createElement('button');b.className='q';b.textContent=it.q;b.setAttribute('aria-pressed','false');b.onclick=()=>ask(it,b);qs.appendChild(b)});
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.who===who))}
+let busy=false;
+function ask(it,b){if(busy)return;busy=true;document.querySelectorAll('.q').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ chat.insertAdjacentHTML('beforeend',`<div class="msg you">${esc(it.q)}</div><div class="typing">Reading delivery logs and transport data…</div>`);
+ chat.scrollTop=chat.scrollHeight;
+ setTimeout(()=>{chat.querySelector('.typing').remove();chat.insertAdjacentHTML('beforeend',`<div class="msg ai">${esc(it.a)}<div class="chart">${bars(it.chart)}</div><small>Sample data · checked against logs from all units in the area</small></div>`);
+  const m=chat.querySelectorAll('.msg');if(m.length>7){m[1].remove();m[2]&&m[2].remove()}busy=false},900)}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.who));
+document.querySelectorAll('[data-door]').forEach(d=>d.addEventListener('click',()=>show(d.dataset.door)));
+show('partners');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,dp=+(el.dataset.dp||0),t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=v.toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp});if(k<1)requestAnimationFrame(f)})(t0);io.unobserve(el)}),{threshold:.4});
+document.querySelectorAll('.ctr b').forEach(b=>io.observe(b));
+</script>
+</body>
+</html>
